@@ -1,0 +1,24 @@
+'''
+¿Qué hace cada bloque?
+● try:
+	Aquí colocamos el código que puede generar un error. Python intentará ejecutarlo normalmente.
+● except:
+	Si ocurre un error en el bloque try, Python busca una excepción que coincida con el tipo de error. Si la encuentra, ejecuta ese bloque en lugar de detener el programa.
+● finally:
+	Este bloque siempre se ejecuta, ocurra o no un error. Es útil para mostrar mensajes finales, liberar recursos o cerrar archivos.
+	
+Tipos de excepciones comunes:
+● ZeroDivisionError
+● ValueError
+● KeyError
+'''
+try:
+	valor = int(input("Ingresa un número entero: "))
+	resultado = 10 / valor
+	print(f"10 / {valor} = {resultado}")
+except ZeroDivisionError:
+	print("Error: División por cero.")
+except ValueError:
+	print("Error: Entrada inválida, no es un número entero.")
+finally:
+	print("Operación finalizada.")

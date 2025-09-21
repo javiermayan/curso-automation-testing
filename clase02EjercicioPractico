@@ -1,0 +1,28 @@
+'''
+Actividad 1:
+
+Define variables para almacenar el nombre, edad y profesión del usuario.
+
+Solicita estos datos por teclado utilizando input().
+
+Imprime en pantalla un mensaje personalizado incluyendo todos estos datos.
+'''
+
+nombre = input ("Ingresa tu nombre: ")
+edad = input ("Ingresa tu edad: ")
+profesion = input ("Ingresa tu profesión: ")
+
+print ("Hola " + nombre + " tu edad es " + edad + " años, y tu profesión es " + profesion)
+
+'''
+Actividad 2:
+
+Escribe un pequeño script que utilice un bucle para mostrar los primeros 10 números pares.
+
+Usa condicionales para validar y mostrar sólo los números pares.
+'''
+start = 1
+end = 21
+for i in range(start, end +1):
+    if i %2 == 0:
+        print(i)
