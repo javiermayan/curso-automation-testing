@@ -1,0 +1,60 @@
+import pytest 
+import operaciones 
+
+'''
+1-Casos de prueba por operación 
+Crea dos tests para cada función (sumar, restar, multiplicar, dividir):
+
+Éxito : resultado correcto.
+
+Error : comportamiento esperado ante fallo (p. ej. dividir debe lanzar ValueError al dividir por 0)
+'''
+def test_sumar_exito(): 
+	assert operaciones.sumar(2, 4) == 6
+
+def test_sumar_error():
+    assert operaciones.sumar(2, 3) == 4	
+
+def test_restar_exito(): 
+	assert operaciones.restar(4, 2) == 2
+
+def test_resta_error():
+    assert operaciones.restar(4, 2) == 3
+
+def test_multiplicar_exito(): 
+	assert operaciones.multiplicar(2, 4) == 8
+
+def test_multiplicar_error():
+    assert operaciones.multiplicar(2, 3) == 7	
+	
+def test_dividir_exito(): 
+	assert operaciones.dividir(4, 2) == 2
+
+def test_dividir_error(): 
+	with pytest.raises(ValueError):
+		operaciones.dividir(4, 0) == 2 	# para capturar el error 
+
+'''
+2-Fixtures
+
+Conserva el fixture de enteros existente.
+
+Añade un segundo fixture con valores flotantes (0.1, 0.2) y utilízalo donde corresponda.
+'''
+@pytest.fixture
+def numeros_enteros():
+    """Prepara dos enteros comunes para pruebas."""
+    return 20, 5
+
+def test_dividir_enteros(numeros_enteros):
+    a, b = numeros_enteros
+    assert operaciones.dividir(a, b) == 4	
+	
+@pytest.fixture
+def valores_flotantes():
+    """Prepara dos números decimales comunes para pruebas."""
+    return 0.1, 0.2
+
+def test_sumar_decimales(valores_flotantes):
+    a, b = valores_flotantes
+    assert operaciones.sumar(a, b) == 0.3	
